@@ -1,67 +1,69 @@
 # Claude Wrapped
 
-Your year with Claude as a tap-through story, in the style of a music app's year-end recap.
+Spotify Wrapped for Claude.
 
-It's a Claude skill. Ask Claude for "my Claude Wrapped" and it goes through your past chats, memory, data export or Claude Code logs. It finds your first chat of the year, your top projects, top genres, wins, deep cuts and a personality, and builds one shareable page:
+Ask Claude for your Wrapped and it looks back at everything you did with it this year. Then it turns that into a story you tap through on your phone, just like Spotify Wrapped.
 
-- Timed progress bars at the top. Tap right to skip, tap left to go back, hold to pause. Arrow keys and the space bar work on desktop.
-- A handmade mixtape look: a cassette intro, cut-out letters, taped polaroids, a spinning CD, a CD insert tracklist, a holographic trading card, sticky notes, ticket stubs, a typed letter, and film grain over everything.
-- Album art for every project, generated from its name, so the same project always gets the same cover.
-- A recap collage that sums up every story on one page, then a share card with your top 5s and stats.
-- **Save image**: renders the share card as a 1080x1920 story image. On a phone it opens the share sheet, so you can save it to your camera roll or post it.
-- Real numbers. `stats.py` counts conversations, messages, active days, streaks and your busiest month and hour from your actual data. Claude is told never to make a number up.
+## What you get
 
-## Install
+- **Your first chat of the year**, and what it was about
+- **Your top projects** and **top topics**, ranked
+- **Your big wins**, your funniest side quests, and your **Claude personality**
+- **A recap** of your whole year on one page
+- **A share card** you can save to your camera roll and post
 
-**Claude Code (plugin)**
+Tap the right side to go forward, tap the left side to go back, and press and hold to pause.
+
+Every number comes from your real chats. Claude is told never to make one up.
+
+## How to get it (Claude app or website)
+
+1. **Download the skill:** [wrapped.zip](https://github.com/ndunl075/claude-wrapped/raw/main/wrapped.zip). Don't unzip it.
+2. **Open Claude** in the app or at claude.ai, and go to **Customize**, then **Skills**.
+3. Click **+**, then **Create skill**, then **Upload a skill**, and choose `wrapped.zip`.
+4. Start a new chat and type: **Make my Claude Wrapped**
+
+That's it. It takes a few minutes while Claude goes through your year.
+
+**Not working?** Skills need code execution turned on in your settings. On a work account, an admin may have to turn on Skills for you.
+
+**For the best results:** turn on memory and past chat search in your settings, so Claude can see more of your year. Or, if you downloaded your Claude data from your privacy settings, upload that file into the chat.
+
+## How to save and share it
+
+At the end of your Wrapped, tap **Save image**. On your phone a share sheet opens, where you can tap **Save Image** to put it in your camera roll, or post it straight to Instagram or X.
+
+If a save sheet doesn't open, the picture pops up instead. Press and hold it to save.
+
+## Privacy
+
+Your Wrapped is built only from your own chats, inside your own Claude. Claude leaves out sensitive topics like health, money and relationships unless you ask for them, because the page is meant to be shared.
+
+---
+
+## For developers
+
+**Claude Code (plugin):**
 
 ```bash
 claude plugin marketplace add ndunl075/claude-wrapped
 claude plugin install wrapped@ndunl075-wrapped
 ```
 
-Then ask: `make my Claude Wrapped for 2026`, or run `/wrapped:wrapped`.
+Then ask `make my Claude Wrapped`, or run `/wrapped:wrapped`. To install just the skill, copy `skills/wrapped` into `~/.claude/skills/`.
 
-**Claude Code (just the skill)**
-
-```bash
-git clone https://github.com/ndunl075/claude-wrapped.git
-cp -r claude-wrapped/skills/wrapped ~/.claude/skills/
-```
-
-**Claude apps (claude.ai, desktop, mobile)**
-
-Zip the `skills/wrapped/` folder and upload it as a custom skill in Claude's settings. Then ask Claude for your Claude Wrapped in any chat. It works best with past chat search or memory turned on, or with your data export uploaded to the chat.
-
-## Use it without the skill
+**Run it by hand:**
 
 ```bash
-cd claude-wrapped/skills/wrapped
-# real numbers from a claude.ai export (Settings > Privacy > Export data)
-python3 scripts/stats.py --export ~/Downloads/data-export.zip --year 2026
-# or from Claude Code
-python3 scripts/stats.py --claude-code ~/.claude/projects --year 2026
-# write your stories, then build the page
-cp examples/sample.json me.json
+cd skills/wrapped
+python3 scripts/stats.py --export ~/Downloads/data-export.zip --year 2026   # claude.ai export
+python3 scripts/stats.py --claude-code ~/.claude/projects --year 2026        # Claude Code logs
+cp examples/sample.json me.json   # write your stories here
 python3 scripts/build.py me.json -o my-wrapped.html
 ```
 
-Open `my-wrapped.html` on your phone, or open `template/wrapped.html` to see the sample.
+**Story types:** `intro`, `moment`, `count`, `ranked`, `teaser`, `spotlight`, `toplist`, `tracklist`, `personality`, `notes`, `tickets`, `lined`, `letter`, then the automatic `recap` and the `summary` share card. The fields for each are in [SKILL.md](skills/wrapped/SKILL.md).
 
-## Story types
+**Layout:** `.claude-plugin/` holds the plugin and marketplace files. `skills/wrapped/` is the skill. `wrapped.zip` is the same folder zipped for upload. Rebuild it after changes with `cd skills && zip -r ../wrapped.zip wrapped`.
 
-`intro` · `moment` · `count` · `ranked` · `teaser` · `spotlight` · `toplist` · `tracklist` · `personality` · `notes` · `tickets` · `lined` · `letter`, then the automatic `recap` and the `summary` share card. Fields for each are in [SKILL.md](skills/wrapped/SKILL.md).
-
-## Repo layout
-
-```
-.claude-plugin/     plugin + marketplace manifests, icon
-skills/wrapped/     the skill: SKILL.md, template, scripts, example
-```
-
-## Notes
-
-- Everything runs locally. The page is one self-contained HTML file and loads only Google Fonts.
-- Not affiliated with Spotify or Anthropic.
-
-MIT licensed.
+The page is one self-contained HTML file and only loads Google Fonts. Not affiliated with Spotify or Anthropic. MIT licensed.
