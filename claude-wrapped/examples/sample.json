@@ -1,0 +1,240 @@
+{
+  "name": "Alex",
+  "year": 2026,
+  "slides": [
+    {
+      "type": "intro",
+      "kicker": "Alex, your",
+      "title": "2026 Wrapped",
+      "body": "Every chat, every build, every 2am question. Let's rewind.",
+      "label": "alex / 2026 mix"
+    },
+    {
+      "type": "moment",
+      "kicker": "It started on January 3.",
+      "title": "Your first chat was a <em>meal plan</em>.",
+      "body": [
+        "You asked for five dinners under $10.",
+        "You made two of them."
+      ],
+      "cover": "Meal plan",
+      "caption": "jan 3, day one"
+    },
+    {
+      "type": "count",
+      "kicker": "This year you had",
+      "value": 412,
+      "label": "conversations with Claude.",
+      "note": "more than one a day!",
+      "body": "Your busiest month was October."
+    },
+    {
+      "type": "ranked",
+      "kicker": "Your top genres",
+      "items": [
+        "Coding",
+        "Writing",
+        "Job hunt",
+        "Cooking",
+        "Trip planning"
+      ]
+    },
+    {
+      "type": "teaser",
+      "title": "One project was on repeat all year.",
+      "label": "side A"
+    },
+    {
+      "type": "spotlight",
+      "kicker": "Your top project",
+      "name": "Portfolio site",
+      "cover": "Portfolio site",
+      "body": "You redesigned it four times and shipped it in May.",
+      "stats": [
+        {
+          "value": "4",
+          "label": "redesigns"
+        },
+        {
+          "value": "38",
+          "label": "chats"
+        },
+        {
+          "value": "1",
+          "label": "job offer"
+        }
+      ]
+    },
+    {
+      "type": "toplist",
+      "kicker": "Your top projects",
+      "items": [
+        {
+          "name": "Portfolio site",
+          "sub": "Shipped in May"
+        },
+        {
+          "name": "Thesis",
+          "sub": "Chapter 3 is done"
+        },
+        {
+          "name": "Budget tracker",
+          "sub": "Still using it"
+        },
+        {
+          "name": "Japan trip",
+          "sub": "14 days, 4 cities"
+        },
+        {
+          "name": "Sourdough",
+          "sub": "Starter named Doug"
+        }
+      ]
+    },
+    {
+      "type": "tracklist",
+      "kicker": "The full discography",
+      "title": "12 releases",
+      "items": [
+        {
+          "name": "Portfolio site"
+        },
+        {
+          "name": "Thesis"
+        },
+        {
+          "name": "Budget tracker"
+        },
+        {
+          "name": "Japan trip"
+        },
+        {
+          "name": "Sourdough"
+        },
+        {
+          "name": "Podcast idea",
+          "struck": true
+        },
+        {
+          "name": "Resume v7"
+        },
+        {
+          "name": "Wedding toast"
+        },
+        {
+          "name": "Fantasy draft"
+        },
+        {
+          "name": "Garden plan"
+        },
+        {
+          "name": "Chess openings",
+          "struck": true
+        },
+        {
+          "name": "Cover letters"
+        }
+      ]
+    },
+    {
+      "type": "personality",
+      "kicker": "Your Claude personality",
+      "name": "The Tinkerer",
+      "subtitle": "Builds first, reads docs later",
+      "body": "You learn by breaking things and asking why.",
+      "tags": [
+        "Curious",
+        "Night owl",
+        "Ships it"
+      ]
+    },
+    {
+      "type": "notes",
+      "kicker": "Your study playlist",
+      "title": "Most replayed: <em>organic chem</em>.",
+      "tags": [
+        "Reaction mechanisms",
+        "Stats final",
+        "Spanish verbs",
+        "Excel formulas"
+      ]
+    },
+    {
+      "type": "tickets",
+      "kicker": "Your biggest wins",
+      "items": [
+        {
+          "rank": "1",
+          "name": "Landed the job",
+          "sub": "After 3 interview preps"
+        },
+        {
+          "rank": "2",
+          "name": "Ran a half marathon",
+          "sub": "Training plan in March"
+        },
+        {
+          "rank": "3",
+          "name": "Thesis approved",
+          "sub": "November 12"
+        }
+      ]
+    },
+    {
+      "type": "lined",
+      "kicker": "Deep cuts",
+      "title": "Not everything was serious.",
+      "items": [
+        "Naming a sourdough starter",
+        "A toast for your sister's wedding",
+        "Settling a pizza debate"
+      ]
+    },
+    {
+      "type": "letter",
+      "kicker": "One more thing",
+      "title": "A note for next year",
+      "body": [
+        "You started a lot of things this year.",
+        "Pick the one you'd still want in December."
+      ],
+      "highlight": "Finish one big thing before starting the next.",
+      "sign": "Claude"
+    }
+  ],
+  "summary": {
+    "cover": "Portfolio site",
+    "title": "Alex's 2026",
+    "left": {
+      "label": "Top projects",
+      "items": [
+        "Portfolio site",
+        "Thesis",
+        "Budget tracker",
+        "Japan trip",
+        "Sourdough"
+      ]
+    },
+    "right": {
+      "label": "Top genres",
+      "items": [
+        "Coding",
+        "Writing",
+        "Job hunt",
+        "Cooking",
+        "Travel"
+      ]
+    },
+    "stats": [
+      {
+        "label": "Conversations",
+        "value": "412"
+      },
+      {
+        "label": "Personality",
+        "value": "Tinkerer"
+      }
+    ],
+    "footer": "claude wrapped"
+  }
+}
