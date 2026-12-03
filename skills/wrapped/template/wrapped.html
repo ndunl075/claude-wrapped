@@ -184,7 +184,7 @@ body{font:500 16px/1.35 "Inter Tight",system-ui,sans-serif;display:grid;place-it
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#f6f2ea;color:var(--ink);font:800 16px "Inter Tight",sans-serif;cursor:pointer}
 .btn.gh{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .btn svg{width:18px;height:18px}
-.acts .btn{padding:0 18px}.acts #replay{padding:0;width:48px;justify-content:center}
+.acts{flex-wrap:wrap}.acts .btn{padding:0 18px}a.btn{text-decoration:none}.acts #replay{padding:0;width:48px;justify-content:center}
 .btn[disabled]{opacity:.6}
 .ov{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;color:#f6f2ea;text-align:center}
 .ov.show{display:flex}.ov img{max-width:78%;max-height:72%;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.6);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
@@ -234,6 +234,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const rich=v=>esc(v).replace(/&lt;em&gt;/g,'<em>').replace(/&lt;\/em&gt;/g,'</em>');
 const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const rng=seed=>{let a=hash(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const GROUNDS=['ink','paper','pink','blue','orange','lime','yellow','violet','teal'];
 const PAL=['#ff3fa4','#3a5bff','#ff5b1f','#c9f53b','#ffe04a','#9a6bff','#16c7a6'];
 const DARK='#111110',PAPER='#efe9dc';
 let uid=0;
@@ -273,9 +274,10 @@ const T={
  tickets:s=>({g:s.ground||'orange',d:8500,h:`<div class="words">${kick(s.kicker)}${s.title?`<h2 class="h rv">${rich(s.title)}</h2>`:''}</div><div class="obj"><div class="tix">${(s.items||[]).slice(0,5).map((it,i)=>`<div class="tk rv" style="--r:${tilt(it.name,1.6)}"><div class="stub">${esc(it.rank??i+1)}</div><div class="bd">${esc(it.name)}<small>${esc(it.sub)}</small></div></div>`).join('')}</div></div>`}),
  lined:s=>({g:s.ground||'pink',d:7500,h:`<div class="words">${kick(s.kicker)}${s.title?`<h2 class="h rv">${rich(s.title)}</h2>`:''}</div><div class="obj"><div class="lined drop"><span class="tape" style="top:-12px;left:20px;--r:-6deg"></span><ol>${(s.items||[]).slice(0,7).map((t,i)=>`<li data-n="${i+1}">${esc(t)}</li>`).join('')}</ol></div></div>`}),
  letter:s=>({g:s.ground||'ink',d:10000,h:`<div class="words">${kick(s.kicker)}</div><div class="obj"><div class="let drop"><span class="tape" style="top:-12px;left:50%;margin-left:-46px;--r:-2deg"></span><h3>${rich(s.title)}</h3>${(Array.isArray(s.body)?s.body:[s.body]).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')}${s.highlight?`<p><mark>${esc(s.highlight)}</mark></p>`:''}${s.sign?`<div class="sig">${esc(s.sign)}</div>`:''}</div></div>`}),
- recap:s=>({cls:'top',g:s.ground||'paper',d:s.duration||13000,h:`${kick(s.kicker||'The recap')}<h2 class="h rv">${rich(s.title||'Your year on one page.')}</h2><div class="rc">${(s.tiles||[]).map((t,i)=>`<div class="ti drop ${t.cls||''} ${t.wide?'w2':''}" style="--r:${tilt(t.label+i,1.8)};background:${PAL[(i*3+1)%PAL.length]}">${t.cover?cover(t.cover):''}<div><div class="lb">${esc(t.label)}</div><div class="vl ${t.big?'big':''}">${esc(t.value)}</div>${t.sub?`<div class="sb">${esc(t.sub)}</div>`:''}</div></div>`).join('')}</div>`}),
- summary:s=>({g:'ink',d:0,h:`<div class="obj"><div class="sum drop" style="--r:-1deg"><span class="tape c" style="top:-12px;left:30px;--r:-10deg"></span><div class="tp">${cover(s.cover||D.name)}<h2 class="h">${esc(s.title||((D.name||'My')+"'s "+(D.year||'')))}<br><em>Wrapped</em></h2></div><div class="cols">${[s.left,s.right].filter(Boolean).map(c=>`<div><h4>${esc(c.label)}</h4><ol>${(c.items||[]).slice(0,5).map((x,i)=>`<li><b>${i+1}</b>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div><div class="cols">${(s.stats||[]).slice(0,2).map(x=>`<div><h4>${esc(x.label)}</h4><div class="v">${esc(x.value)}</div></div>`).join('')}</div><div class="ft"><span>${esc(s.footer||'claude wrapped')}</span><span>${esc(D.year||'')}</span></div></div></div><div class="acts"><button class="btn" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Save image</button><button class="btn gh" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6h14v-6"/></svg>Share</button><button class="btn gh" id="replay" aria-label="Replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button></div>`})
+ recap:s=>({cls:'top',g:s.ground||'paper',d:s.duration||13000,h:`${kick(s.kicker||'The recap')}<h2 class="h rv">${rich(s.title||'Your year on one page.')}</h2><div class="rc">${(s.tiles||[]).map((t,i)=>`<div class="ti drop ${t.cls==='dk'||t.cls==='pp'?t.cls:''} ${t.wide?'w2':''}" style="--r:${tilt(t.label+i,1.8)};background:${PAL[(i*3+1)%PAL.length]}">${t.cover?cover(t.cover):''}<div><div class="lb">${esc(t.label)}</div><div class="vl ${t.big?'big':''}">${esc(t.value)}</div>${t.sub?`<div class="sb">${esc(t.sub)}</div>`:''}</div></div>`).join('')}</div>`}),
+ summary:s=>({g:'ink',d:0,h:`<div class="obj"><div class="sum drop" style="--r:-1deg"><span class="tape c" style="top:-12px;left:30px;--r:-10deg"></span><div class="tp">${cover(s.cover||D.name)}<h2 class="h">${esc(s.title||((D.name||'My')+"'s "+(D.year||'')))}<br><em>Wrapped</em></h2></div><div class="cols">${[s.left,s.right].filter(Boolean).map(c=>`<div><h4>${esc(c.label)}</h4><ol>${(c.items||[]).slice(0,5).map((x,i)=>`<li><b>${i+1}</b>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div><div class="cols">${(s.stats||[]).slice(0,2).map(x=>`<div><h4>${esc(x.label)}</h4><div class="v">${esc(x.value)}</div></div>`).join('')}</div><div class="ft"><span>${esc(s.footer||'claude wrapped')}</span><span>${esc(D.year||'')}</span></div></div></div><div class="acts"><button class="btn" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Save image</button><button class="btn gh" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6h14v-6"/></svg>Share</button>${ctaUrl()?`<a class="btn gh" id="cta" href="${esc(ctaUrl())}">${esc((D.cta&&D.cta.label)||'Make yours')}</a>`:''}<button class="btn gh" id="replay" aria-label="Replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button></div>`})
 };
+function ctaUrl(){const u=D.cta&&D.cta.url;return typeof u==='string'&&/^https:\/\//.test(u)?u:''}
 const plain=v=>String(v??'').replace(/<\/?em>/g,'');
 const autoTiles=()=>{const out=[];for(const s of D.slides||[]){const t=s.type,it=s.items||[];
   if(t==='moment')out.push({label:'First chat',value:s.cover||plain(s.title),sub:s.caption});
@@ -293,7 +295,7 @@ const list=[...(D.slides||[])];
 if(D.recap!==false){const r=typeof D.recap==='object'&&D.recap?D.recap:{};list.push({type:'recap',...r,tiles:r.tiles||autoTiles()})}
 if(D.summary)list.push({type:'summary',...D.summary});
 const host=document.getElementById('slides');
-host.innerHTML=list.map(s=>{const f=T[s.type];if(!f)return'';const o=f(s);return`<section class="s ${o.cls||''} g-${esc(o.g)}" data-d="${s.duration??o.d}" data-g="${esc(o.g)}">${o.h}</section>`}).join('');
+host.innerHTML=list.map(s=>{const f=T[s.type];if(!f)return'';const o=f(s);const dur=Number.isFinite(+s.duration)&&+s.duration>=1500?Math.min(+s.duration,30000):o.d;const g=GROUNDS.includes(o.g)?o.g:'ink';return`<section class="s ${o.cls==='top'?'top':''} g-${g}" data-d="${dur}" data-g="${g}">${o.h}</section>`}).join('');
 document.getElementById('brand').textContent=D.brand||'Claude Wrapped';
 document.title=(D.name?D.name+"'s ":'')+'Claude Wrapped '+(D.year||'');
 const st=document.getElementById('st');
@@ -336,7 +338,7 @@ async function renderCard(){
   c.fillStyle=DARK;c.fillRect(0,0,W,H);
   /* colour blocks behind the card */
   const r=rng((D.name||'')+(D.year||''));
-  [[-120,120,560,'#ff3fa4'],[760,1500,520,'#c9f53b'],[820,60,300,'#3a5bff']].forEach(([x,y,d,col])=>{c.fillStyle=col;c.beginPath();c.arc(x+d/2,y+d/2,d/2,0,7);c.fill()});
+  [[-120,120,560,'#ff3fa4'],[800,1230,420,'#c9f53b'],[820,60,300,'#3a5bff']].forEach(([x,y,d,col])=>{c.fillStyle=col;c.beginPath();c.arc(x+d/2,y+d/2,d/2,0,7);c.fill()});
   /* header */
   c.fillStyle='#f6f2ea';c.beginPath();c.arc(102,122,30,0,7);c.fill();c.strokeStyle=DARK;c.lineWidth=5;c.lineCap='round';
   for(const [x1,y1,x2,y2] of [[102,104,102,140],[84,122,120,122],[89,109,115,135],[115,109,89,135]]){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}
@@ -362,6 +364,7 @@ async function renderCard(){
   c.save();c.translate(250,372);c.rotate(-.18);c.fillStyle='rgba(250,236,170,.8)';c.fillRect(-120,-34,240,68);c.restore();
   /* handwriting */
   c.save();c.translate(540,1720);c.rotate(-.04);c.fillStyle='#f6f2ea';c.font='700 76px Caveat,cursive';c.textAlign='center';c.fillText(String(sm.tagline||'my year with claude'),0,0);c.restore();
+  if(D.cta&&D.cta.caption){c.save();c.fillStyle='rgba(246,242,234,.75)';c.font='800 34px "Inter Tight",sans-serif';c.textAlign='center';c.fillText(String(D.cta.caption),540,1830);c.restore()}
   /* grain */
   const n=document.createElement('canvas');n.width=n.height=256;const nc=n.getContext('2d'),id=nc.createImageData(256,256);for(let i=0;i<id.data.length;i+=4){const v=Math.random()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=26}nc.putImageData(id,0,0);
   c.fillStyle=c.createPattern(n,'repeat');c.fillRect(0,0,W,H);
@@ -383,6 +386,7 @@ if(svBtn)svBtn.addEventListener('click',async()=>{svBtn.disabled=true;
 const sh=document.getElementById('share');
 if(sh)sh.addEventListener('click',async()=>{const s=D.summary||{};const lines=[(D.name?D.name+"'s ":'My ')+'Claude Wrapped '+(D.year||'')];
   for(const c of [s.left,s.right])if(c)lines.push(c.label+': '+(c.items||[]).slice(0,5).join(', '));for(const x of s.stats||[])lines.push(x.label+': '+x.value);
+  if(ctaUrl())lines.push('',(D.cta.shareText||'Make yours: ')+ctaUrl());
   const text=lines.join('\n');
   try{if(navigator.share){await navigator.share({title:'My Claude Wrapped',text});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text);toast('Copied your Wrapped to the clipboard')}catch(e){toast('Tap Save image to share it')}});

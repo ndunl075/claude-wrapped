@@ -16,7 +16,17 @@ Tap the right side to go forward, tap the left side to go back, and press and ho
 
 Every number comes from your real chats. Claude is told never to make one up.
 
-## How to get it (Claude app or website)
+## How to get it
+
+**Easiest: add it to Claude (no download)**
+
+1. In Claude, go to **Customize**, then **Connectors**. Click **+ Add**, then **Add custom connector**.
+2. Name it Claude Wrapped and paste this link: `https://www.usefrontierdigital.com/wrapped/mcp`
+3. Start a new chat and type: **Make my Claude Wrapped**
+
+Claude sends you a link to your Wrapped. Everything runs on your own Claude, so it's free. More at [usefrontierdigital.com/wrapped](https://www.usefrontierdigital.com/wrapped).
+
+**Or install it as a skill**
 
 1. **Download the skill:** [wrapped.zip](https://github.com/ndunl075/claude-wrapped/raw/main/wrapped.zip). Don't unzip it.
 2. **Open Claude** in the app or at claude.ai, and go to **Customize**, then **Skills**.
