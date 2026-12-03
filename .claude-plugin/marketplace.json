@@ -1,0 +1,12 @@
+{
+  "name": "ndunl075-wrapped",
+  "description": "Claude Wrapped: your year with Claude as a tap-through story",
+  "owner": { "name": "Nico Dunlap" },
+  "plugins": [
+    {
+      "name": "wrapped",
+      "source": "./",
+      "description": "A Spotify Wrapped style year-in-review of everything you did with Claude"
+    }
+  ]
+}

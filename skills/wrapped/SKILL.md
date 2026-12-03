@@ -1,5 +1,5 @@
 ---
-name: claude-wrapped
+name: wrapped
 description: Make a Spotify Wrapped style year-in-review of everything someone did with Claude, as a tap-through story page with a share card. Use when someone asks for their Claude Wrapped, a year in review of their chats, or a recap of what they used Claude for this year.
 ---
 
@@ -9,8 +9,12 @@ Turn a year of conversations with Claude into a tap-through story, the way a mus
 
 The look is a handmade mixtape: a cassette, cut-out letters, polaroids, a CD insert tracklist, sticky notes, ticket stubs, a typed letter, film grain and tape. The template draws all of it. Your job is the content.
 
+The last two stories are built for you: a **recap** collage that sums up every story on one page, then the **share card**. The share card has a Save image button that renders a 1080x1920 story image (inside Claude it goes to the save sheet, and on a phone it can go straight to the camera roll), a Share button, and Replay.
+
+Paths below are relative to this skill's folder, the one that holds this SKILL.md.
+
 ```
-claude-wrapped/
+wrapped/
   SKILL.md              this file
   template/wrapped.html the player and all the visuals; data goes in one JSON block
   scripts/stats.py      counts real numbers from a claude.ai export or Claude Code logs
@@ -73,7 +77,9 @@ Stories play in the order you list them. A good order:
 | `lined` | handwritten list on notebook paper | `kicker`, `title`, `items` (strings) |
 | `letter` | typed letter with a highlighted line | `kicker`, `title`, `body` (list), `highlight`, `sign` |
 
-Then `summary` builds the share card: `cover`, `title`, `left` and `right` ({label, items[5]}), `stats` (2 of {label,value}) and `footer`.
+The recap collage comes next on its own. It takes one tile from each story, so you don't write it. To control it, set top-level `recap` to `false` to drop it, or to `{"title": "...", "tiles": [{label, value, sub, cover, wide}]}` to write the tiles yourself. On a `count` story, `recapLabel` sets the short label its tile uses, such as "Projects started".
+
+Then `summary` builds the share card and the saved image: `cover`, `title`, `left` and `right` ({label, items[5]}), `stats` (2 of {label,value}), `footer` and `tagline` (the handwritten line under the saved image).
 
 Optional on any story: `ground` (`ink`, `paper`, `pink`, `blue`, `orange`, `lime`, `yellow`, `violet`, `teal`) and `duration` in ms. Covers are generated from the `cover` text, so the same name always gets the same art. Top level: `name`, `year`, and `brand` for the label at the top left.
 
@@ -85,7 +91,7 @@ python3 scripts/build.py wrapped.json -o claude-wrapped.html
 
 It refuses bad data with a clear list of problems, so fix the JSON and rerun. Then:
 
-- On claude.ai with artifact tools, publish the HTML as an artifact so they get a link.
+- On claude.ai with artifact tools, publish the HTML as an artifact so they get a link. If the artifact tools offer a `downloads` capability, declare it for the artifact (`{"downloads": true}`) so Save image can save the picture; without it, the page shows the image to press and hold instead.
 - Otherwise send the file. It opens in any browser and works best on a phone.
 
 Tell the person in one or two lines what their top project and personality turned out to be. Don't recap every story.

@@ -31,8 +31,20 @@ body{font:500 16px/1.35 "Inter Tight",system-ui,sans-serif;display:grid;place-it
 .g-pink{background:var(--pink);color:var(--ink)}.g-blue{background:var(--blue);color:#f6f2ea}.g-orange{background:var(--orange);color:var(--ink)}
 .g-lime{background:var(--lime);color:var(--ink)}.g-yellow{background:var(--yellow);color:var(--ink)}.g-violet{background:var(--violet);color:var(--ink)}.g-teal{background:var(--teal);color:var(--ink)}
 .s>*{position:relative;z-index:2}
-.obj{flex:1;display:grid;place-items:center;min-height:0;position:relative}
-.words{flex:none}
+.s{justify-content:center}.s.top{justify-content:flex-start}
+.obj{flex:0 1 auto;display:grid;place-items:center;align-content:center;gap:6px;min-height:0;position:relative}
+.words{flex:none}.obj+.words{margin-top:clamp(18px,5cqw,30px)}.words+.obj{margin-top:clamp(14px,4cqw,24px)}
+/* recap collage */
+.rc{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:2cqw;width:100%;margin-top:14px;align-content:start}
+.ti{position:relative;padding:2.2cqw 2.6cqw 2.4cqw;color:var(--ink);transform:rotate(var(--r));box-shadow:0 6px 14px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.ti.w2{grid-column:span 2;flex-direction:row;align-items:center;gap:11px}
+.ti .lb{font:italic 400 clamp(14px,3.9cqw,26px)/1 "Instrument Serif",serif;opacity:.8;margin-bottom:1px}
+.ti .vl{font:400 clamp(18px,5.6cqw,40px)/.95 Anton,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.ti .vl.big{font-size:clamp(28px,9cqw,64px)}
+.ti .sb{font-weight:700;font-size:clamp(12.5px,3.3cqw,22px);line-height:1.2;opacity:.8;margin-top:2px}
+.ti .cov{width:clamp(46px,15cqw,70px);flex:none;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.ti.dk{background:var(--ink)!important;color:#f6f2ea}
+.ti.pp{background:#fbfaf6!important}
 /* chrome */
 .bars{position:absolute;z-index:30;top:0;left:0;right:0;display:flex;gap:3px;padding:calc(10px + env(safe-area-inset-top)) 10px 0}
 .bars i{flex:1;height:3px;border-radius:3px;background:rgba(127,127,127,.4);overflow:hidden}
@@ -49,7 +61,7 @@ body{font:500 16px/1.35 "Inter Tight",system-ui,sans-serif;display:grid;place-it
 .kick{font:700 italic 22px/1.1 "Instrument Serif",serif;margin:0 0 8px;letter-spacing:0}
 .h{font:400 clamp(40px,12.5cqw,60px)/.92 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;letter-spacing:.005em;text-wrap:balance}
 .h em{font:italic 400 1.02em/1 "Instrument Serif",serif;text-transform:none;letter-spacing:-.01em}
-.p{font-weight:700;font-size:17px;line-height:1.28;margin:10px 0 0;max-width:32ch}
+.p{font-weight:700;font-size:clamp(16px,4.4cqw,26px);line-height:1.28;margin:10px 0 0;max-width:32ch}
 .hand{font:700 26px/1.05 Caveat,cursive}
 .mega{font:400 clamp(110px,40cqw,190px)/.82 Anton,Impact,sans-serif;letter-spacing:-.01em;margin:0}
 /* reveal */
@@ -86,7 +98,7 @@ body{font:500 16px/1.35 "Inter Tight",system-ui,sans-serif;display:grid;place-it
 .pol .hand{position:absolute;left:12px;right:12px;bottom:8px;color:#222;font-size:25px}
 .cov{display:block;width:100%;height:auto;aspect-ratio:1}
 /* scribble number */
-.ring{position:relative;display:inline-block}
+.ring{position:relative;display:inline-block;margin-left:5cqw}
 .ring svg{position:absolute;inset:-16% -14%;width:128%;height:132%;overflow:visible}
 .ring path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
 .anno{display:flex;align-items:flex-end;gap:6px;margin-top:4px}
@@ -172,6 +184,11 @@ body{font:500 16px/1.35 "Inter Tight",system-ui,sans-serif;display:grid;place-it
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#f6f2ea;color:var(--ink);font:800 16px "Inter Tight",sans-serif;cursor:pointer}
 .btn.gh{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .btn svg{width:18px;height:18px}
+.acts .btn{padding:0 18px}.acts #replay{padding:0;width:48px;justify-content:center}
+.btn[disabled]{opacity:.6}
+.ov{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;color:#f6f2ea;text-align:center}
+.ov.show{display:flex}.ov img{max-width:78%;max-height:72%;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.6);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+.ov p{margin:0;font-weight:800;font-size:16px}
 .toast{position:absolute;z-index:40;left:50%;bottom:24px;translate:-50% 16px;opacity:0;background:#f6f2ea;color:var(--ink);font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;transition:.3s;white-space:nowrap}
 .toast.show{opacity:1;translate:-50% 0}
 .halftone{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(circle,currentColor 1.6px,transparent 1.9px);background-size:11px 11px;opacity:.12;-webkit-mask:linear-gradient(160deg,#000,transparent 70%);mask:linear-gradient(160deg,#000,transparent 70%)}
@@ -188,6 +205,7 @@ body{font:500 16px/1.35 "Inter Tight",system-ui,sans-serif;display:grid;place-it
   <div id="slides"></div>
   <div class="tap l" id="tl" aria-hidden="true"></div><div class="tap r" id="tr" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status"></div>
+  <div class="ov" id="ov" role="dialog" aria-label="Your Wrapped image"><img id="ovi" alt="Your Claude Wrapped share card"><p>Press and hold the image, then tap Save to Photos.</p><button class="btn" id="ovx">Done</button></div>
 </div>
 
 <script id="wrapped-data" type="application/json">
@@ -255,14 +273,35 @@ const T={
  tickets:s=>({g:s.ground||'orange',d:8500,h:`<div class="words">${kick(s.kicker)}${s.title?`<h2 class="h rv">${rich(s.title)}</h2>`:''}</div><div class="obj"><div class="tix">${(s.items||[]).slice(0,5).map((it,i)=>`<div class="tk rv" style="--r:${tilt(it.name,1.6)}"><div class="stub">${esc(it.rank??i+1)}</div><div class="bd">${esc(it.name)}<small>${esc(it.sub)}</small></div></div>`).join('')}</div></div>`}),
  lined:s=>({g:s.ground||'pink',d:7500,h:`<div class="words">${kick(s.kicker)}${s.title?`<h2 class="h rv">${rich(s.title)}</h2>`:''}</div><div class="obj"><div class="lined drop"><span class="tape" style="top:-12px;left:20px;--r:-6deg"></span><ol>${(s.items||[]).slice(0,7).map((t,i)=>`<li data-n="${i+1}">${esc(t)}</li>`).join('')}</ol></div></div>`}),
  letter:s=>({g:s.ground||'ink',d:10000,h:`<div class="words">${kick(s.kicker)}</div><div class="obj"><div class="let drop"><span class="tape" style="top:-12px;left:50%;margin-left:-46px;--r:-2deg"></span><h3>${rich(s.title)}</h3>${(Array.isArray(s.body)?s.body:[s.body]).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')}${s.highlight?`<p><mark>${esc(s.highlight)}</mark></p>`:''}${s.sign?`<div class="sig">${esc(s.sign)}</div>`:''}</div></div>`}),
- summary:s=>({g:'ink',d:0,h:`<div class="obj"><div class="sum drop" style="--r:-1deg"><span class="tape c" style="top:-12px;left:30px;--r:-10deg"></span><div class="tp">${cover(s.cover||D.name)}<h2 class="h">${esc(s.title||((D.name||'My')+"'s "+(D.year||'')))}<br><em>Wrapped</em></h2></div><div class="cols">${[s.left,s.right].filter(Boolean).map(c=>`<div><h4>${esc(c.label)}</h4><ol>${(c.items||[]).slice(0,5).map((x,i)=>`<li><b>${i+1}</b>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div><div class="cols">${(s.stats||[]).slice(0,2).map(x=>`<div><h4>${esc(x.label)}</h4><div class="v">${esc(x.value)}</div></div>`).join('')}</div><div class="ft"><span>${esc(s.footer||'claude wrapped')}</span><span>${esc(D.year||'')}</span></div></div></div><div class="acts"><button class="btn" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6h14v-6"/></svg>Share</button><button class="btn gh" id="replay">Replay</button></div>`})
+ recap:s=>({cls:'top',g:s.ground||'paper',d:s.duration||13000,h:`${kick(s.kicker||'The recap')}<h2 class="h rv">${rich(s.title||'Your year on one page.')}</h2><div class="rc">${(s.tiles||[]).map((t,i)=>`<div class="ti drop ${t.cls||''} ${t.wide?'w2':''}" style="--r:${tilt(t.label+i,1.8)};background:${PAL[(i*3+1)%PAL.length]}">${t.cover?cover(t.cover):''}<div><div class="lb">${esc(t.label)}</div><div class="vl ${t.big?'big':''}">${esc(t.value)}</div>${t.sub?`<div class="sb">${esc(t.sub)}</div>`:''}</div></div>`).join('')}</div>`}),
+ summary:s=>({g:'ink',d:0,h:`<div class="obj"><div class="sum drop" style="--r:-1deg"><span class="tape c" style="top:-12px;left:30px;--r:-10deg"></span><div class="tp">${cover(s.cover||D.name)}<h2 class="h">${esc(s.title||((D.name||'My')+"'s "+(D.year||'')))}<br><em>Wrapped</em></h2></div><div class="cols">${[s.left,s.right].filter(Boolean).map(c=>`<div><h4>${esc(c.label)}</h4><ol>${(c.items||[]).slice(0,5).map((x,i)=>`<li><b>${i+1}</b>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div><div class="cols">${(s.stats||[]).slice(0,2).map(x=>`<div><h4>${esc(x.label)}</h4><div class="v">${esc(x.value)}</div></div>`).join('')}</div><div class="ft"><span>${esc(s.footer||'claude wrapped')}</span><span>${esc(D.year||'')}</span></div></div></div><div class="acts"><button class="btn" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Save image</button><button class="btn gh" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6h14v-6"/></svg>Share</button><button class="btn gh" id="replay" aria-label="Replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button></div>`})
 };
-const list=[...(D.slides||[])];if(D.summary)list.push({type:'summary',...D.summary});
+const plain=v=>String(v??'').replace(/<\/?em>/g,'');
+const autoTiles=()=>{const out=[];for(const s of D.slides||[]){const t=s.type,it=s.items||[];
+  if(t==='moment')out.push({label:'First chat',value:s.cover||plain(s.title),sub:s.caption});
+  else if(t==='count')out.push({label:s.recapLabel||plain(s.kicker),value:Number(s.value).toLocaleString('en-US')+(s.suffix||''),sub:plain(s.label),big:true});
+  else if(t==='ranked'&&it[0])out.push({label:'Top genre',value:it[0],sub:it.slice(1,4).join(' · ')});
+  else if(t==='spotlight')out.push({label:plain(s.kicker)||'Top project',value:s.name,sub:(s.stats||[]).slice(0,3).map(x=>x.value+' '+x.label).join(' · '),cover:s.cover||s.name,wide:true,cls:'dk'});
+  else if(t==='tracklist'){const x=it.filter(i=>i.struck).length;out.push({label:'Discography',value:plain(s.title),sub:x?x+" didn't chart":''})}
+  else if(t==='personality')out.push({label:'Personality',value:s.name,sub:s.subtitle,cls:'dk'});
+  else if(t==='tickets'&&it[0])out.push({label:'Biggest win',value:(it[0].rank&&String(it[0].rank).length<=3?it[0].rank+' ':'')+it[0].name,sub:it[0].sub});
+  else if(t==='notes')out.push({label:'Study playlist',value:plain(s.title).replace(/^most replayed:\s*/i,'').replace(/\.$/,''),sub:(s.tags||[]).slice(0,3).join(' · ')});
+  else if(t==='lined'&&it[0])out.push({label:'Deep cut',value:it[0]});
+  else if(t==='letter'&&s.highlight)out.push({label:'For next year',value:s.highlight,wide:true,cls:'pp'});
+ }const wide=out.filter(x=>x.wide),nar=out.filter(x=>!x.wide).slice(0,8);return out.filter(x=>wide.includes(x)||nar.includes(x))};
+const list=[...(D.slides||[])];
+if(D.recap!==false){const r=typeof D.recap==='object'&&D.recap?D.recap:{};list.push({type:'recap',...r,tiles:r.tiles||autoTiles()})}
+if(D.summary)list.push({type:'summary',...D.summary});
 const host=document.getElementById('slides');
-host.innerHTML=list.map(s=>{const f=T[s.type];if(!f)return'';const o=f(s);return`<section class="s g-${esc(o.g)}" data-d="${s.duration??o.d}" data-g="${esc(o.g)}">${o.h}</section>`}).join('');
+host.innerHTML=list.map(s=>{const f=T[s.type];if(!f)return'';const o=f(s);return`<section class="s ${o.cls||''} g-${esc(o.g)}" data-d="${s.duration??o.d}" data-g="${esc(o.g)}">${o.h}</section>`}).join('');
 document.getElementById('brand').textContent=D.brand||'Claude Wrapped';
 document.title=(D.name?D.name+"'s ":'')+'Claude Wrapped '+(D.year||'');
-const st=document.getElementById('st'),S=[...host.querySelectorAll('.s')],bars=document.getElementById('bars'),hd=document.getElementById('hd');
+const st=document.getElementById('st');
+/* design at 390px wide and scale the whole stage, so phone, panel and desktop match */
+const fit=()=>{const W=innerWidth,H=innerHeight;let k,h;if(W<700){k=W/390;h=H/k}else{const hh=Math.min(H-32,920);k=hh*9/16/390;h=hh/k}
+  st.style.width='390px';st.style.height=h+'px';st.style.zoom=k};
+fit();addEventListener('resize',()=>{fit();if(cur>=0)show(cur)});
+const S=[...host.querySelectorAll('.s')],bars=document.getElementById('bars'),hd=document.getElementById('hd');
 /* stagger reveals */
 S.forEach(s=>{let i=0;s.querySelectorAll('.rv,.drop,.draw').forEach(e=>{if(!e.style.animationDelay)e.style.animationDelay=(.15+i++*.17).toFixed(2)+'s'})});
 bars.innerHTML=S.map(()=>'<i><b></b></i>').join('');
@@ -276,6 +315,7 @@ const show=i=>{if(i<0||i>=S.length)return;S.forEach((s,j)=>s.classList.toggle('o
   s.querySelectorAll('.rv,.drop,.draw path').forEach(r=>{r.style.animationName='none';void r.offsetWidth;r.style.animationName=''});
   fills.forEach((f,j)=>f.style.width=j<i?'100%':'0%');cur=i;el=0;count(s);
   const light=LIGHT[s.dataset.g];const c=light?'#f6f2ea':'#111110';bars.style.color=c;hd.style.color=c;hd.style.setProperty('--bgc',light?'#111110':'#f6f2ea');
+  const rc=s.querySelector('.rc');if(rc){rc.style.zoom=1;let z=1;const lim=()=>s.getBoundingClientRect().bottom-24;while(rc.getBoundingClientRect().bottom>lim()&&z>.6){z-=.03;rc.style.zoom=z}}
   const last=i===S.length-1;st.querySelectorAll('.tap').forEach(t=>t.style.display=last?'none':'')};
 const tick=n=>{const d=+S[cur].dataset.d;if(!paused&&d&&!held){el+=Math.min(100,n-t0);fills[cur].style.width=Math.min(100,el/d*100)+'%';if(el>=d)show(cur+1)}t0=n;requestAnimationFrame(tick)};
 const go=k=>show(Math.max(0,Math.min(S.length-1,cur+k)));
@@ -287,10 +327,66 @@ for(const [id,k] of [['tl',-1],['tr',1]]){const z=document.getElementById(id);
 pp.addEventListener('click',()=>setPause(!paused));
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key===' '){e.preventDefault();setPause(!paused)}});
 const toast=(m)=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)};
+/* ---------- share card image (1080x1920 story) ---------- */
+const svgImg=svg=>new Promise((res,rej)=>{const u=URL.createObjectURL(new Blob([svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" ')],{type:'image/svg+xml'}));const im=new Image();im.onload=()=>{res(im);URL.revokeObjectURL(u)};im.onerror=rej;im.src=u});
+const fitText=(c,t,max)=>{t=String(t);if(c.measureText(t).width<=max)return t;while(t.length>1&&c.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'};
+async function renderCard(){
+  const sm=D.summary||{},W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  try{await Promise.all(['400 80px Anton','italic 400 80px "Instrument Serif"','800 40px "Inter Tight"','900 40px "Inter Tight"','700 60px Caveat'].map(f=>document.fonts.load(f)))}catch(e){}
+  c.fillStyle=DARK;c.fillRect(0,0,W,H);
+  /* colour blocks behind the card */
+  const r=rng((D.name||'')+(D.year||''));
+  [[-120,120,560,'#ff3fa4'],[760,1500,520,'#c9f53b'],[820,60,300,'#3a5bff']].forEach(([x,y,d,col])=>{c.fillStyle=col;c.beginPath();c.arc(x+d/2,y+d/2,d/2,0,7);c.fill()});
+  /* header */
+  c.fillStyle='#f6f2ea';c.beginPath();c.arc(102,122,30,0,7);c.fill();c.strokeStyle=DARK;c.lineWidth=5;c.lineCap='round';
+  for(const [x1,y1,x2,y2] of [[102,104,102,140],[84,122,120,122],[89,109,115,135],[115,109,89,135]]){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}
+  c.fillStyle='#f6f2ea';c.font='800 40px "Inter Tight",sans-serif';c.textBaseline='middle';c.fillText(D.brand||'Claude Wrapped',150,124);
+  /* card */
+  const cx=80,cy=360,cw=920,ch=1130;c.save();c.translate(W/2,cy+ch/2);c.rotate(-.018);c.translate(-W/2,-(cy+ch/2));
+  c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=60;c.shadowOffsetY=30;c.fillStyle=PAPER;c.fillRect(cx,cy,cw,ch);c.shadowColor='transparent';
+  const P=56;let y=cy+P;
+  try{const im=await svgImg(cover(sm.cover||D.name||'Wrapped','x'));c.drawImage(im,cx+P,y,380,380)}catch(e){}
+  c.fillStyle=DARK;c.textBaseline='alphabetic';c.font='400 96px Anton,Impact,sans-serif';
+  const tl=String(sm.title||((D.name||'My')+"'s "+(D.year||''))).toUpperCase().split(' ');let ty=y+96,line='';const tx=cx+P+420,tw=cw-P*2-420;
+  for(const w of tl){const tst=line?line+' '+w:w;if(c.measureText(tst).width>tw&&line){c.fillText(line,tx,ty);ty+=96;line=w}else line=tst}c.fillText(line,tx,ty);
+  c.font='italic 400 104px "Instrument Serif",serif';c.fillText('Wrapped',tx,ty+104);
+  y+=380+70;
+  const colW=(cw-P*2-40)/2;
+  [sm.left,sm.right].filter(Boolean).forEach((col,ci)=>{const x=cx+P+ci*(colW+40);let yy=y;c.font='italic 400 46px "Instrument Serif",serif';c.fillText(col.label,x,yy);yy+=62;
+    (col.items||[]).slice(0,5).forEach((it,i)=>{c.globalAlpha=.45;c.font='800 42px "Inter Tight",sans-serif';c.fillText(String(i+1),x,yy);c.globalAlpha=1;c.fillText(fitText(c,it,colW-50),x+46,yy);yy+=58})});
+  y+=62+58*5+40;
+  (sm.stats||[]).slice(0,2).forEach((st,ci)=>{const x=cx+P+ci*(colW+40);c.font='italic 400 46px "Instrument Serif",serif';c.fillText(st.label,x,y);c.font='400 104px Anton,Impact,sans-serif';c.fillText(fitText(c,st.value,colW),x,y+112)});
+  y+=170;c.fillRect(cx+P,y,cw-P*2,5);c.font='800 36px "Inter Tight",sans-serif';c.fillText(sm.footer||'claude wrapped',cx+P,y+56);c.textAlign='right';c.fillText(String(D.year||''),cx+cw-P,y+56);c.textAlign='left';
+  c.restore();
+  /* tape */
+  c.save();c.translate(250,372);c.rotate(-.18);c.fillStyle='rgba(250,236,170,.8)';c.fillRect(-120,-34,240,68);c.restore();
+  /* handwriting */
+  c.save();c.translate(540,1720);c.rotate(-.04);c.fillStyle='#f6f2ea';c.font='700 76px Caveat,cursive';c.textAlign='center';c.fillText(String(sm.tagline||'my year with claude'),0,0);c.restore();
+  /* grain */
+  const n=document.createElement('canvas');n.width=n.height=256;const nc=n.getContext('2d'),id=nc.createImageData(256,256);for(let i=0;i<id.data.length;i+=4){const v=Math.random()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=26}nc.putImageData(id,0,0);
+  c.fillStyle=c.createPattern(n,'repeat');c.fillRect(0,0,W,H);
+  return new Promise(res=>cv.toBlob(res,'image/png'));
+}
+const fname=()=>((D.name?D.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-':'')+'claude-wrapped-'+(D.year||'')+'.png').replace(/-\.png$/,'.png');
+const ov=document.getElementById('ov'),ovi=document.getElementById('ovi');
+document.getElementById('ovx').addEventListener('click',()=>{ov.classList.remove('show');if(ovi.src)URL.revokeObjectURL(ovi.src);ovi.removeAttribute('src')});
+let dl=null;try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch(e){}
+const svBtn=document.getElementById('save');
+if(svBtn)svBtn.addEventListener('click',async()=>{svBtn.disabled=true;
+  try{const blob=await renderCard();if(!blob)throw new Error('render');const name=fname();
+    if(dl){try{await dl.save({filename:name,data:blob});toast('Saved');return}catch(e){if(e&&e.code==='declined')return}}
+    const file=typeof File==='function'?new File([blob],name,{type:'image/png'}):null;
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'My Claude Wrapped'});return}catch(e){if(e&&e.name==='AbortError')return}}
+    ovi.src=URL.createObjectURL(blob);ov.classList.add('show');
+    try{const a=document.createElement('a');a.href=ovi.src;a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
+  }catch(e){toast('Could not make the image here. Screenshot the card instead')}finally{svBtn.disabled=false}});
 const sh=document.getElementById('share');
 if(sh)sh.addEventListener('click',async()=>{const s=D.summary||{};const lines=[(D.name?D.name+"'s ":'My ')+'Claude Wrapped '+(D.year||'')];
   for(const c of [s.left,s.right])if(c)lines.push(c.label+': '+(c.items||[]).slice(0,5).join(', '));for(const x of s.stats||[])lines.push(x.label+': '+x.value);
-  try{await navigator.clipboard.writeText(lines.join('\n'));toast('Copied. Screenshot the card to post it')}catch(e){toast('Screenshot the card to share it')}});
+  const text=lines.join('\n');
+  try{if(navigator.share){await navigator.share({title:'My Claude Wrapped',text});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text);toast('Copied your Wrapped to the clipboard')}catch(e){toast('Tap Save image to share it')}});
+window.__renderCard=renderCard;
 const rp=document.getElementById('replay');if(rp)rp.addEventListener('click',()=>show(0));
 show(0);requestAnimationFrame(n=>{t0=n;tick(n)});
 }

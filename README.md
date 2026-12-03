@@ -7,28 +7,36 @@ It's a Claude skill. Ask Claude for "my Claude Wrapped" and it goes through your
 - Timed progress bars at the top. Tap right to skip, tap left to go back, hold to pause. Arrow keys and the space bar work on desktop.
 - A handmade mixtape look: a cassette intro, cut-out letters, taped polaroids, a spinning CD, a CD insert tracklist, a holographic trading card, sticky notes, ticket stubs, a typed letter, and film grain over everything.
 - Album art for every project, generated from its name, so the same project always gets the same cover.
-- A share card at the end with your top 5s and stats.
+- A recap collage that sums up every story on one page, then a share card with your top 5s and stats.
+- **Save image**: renders the share card as a 1080x1920 story image. On a phone it opens the share sheet, so you can save it to your camera roll or post it.
 - Real numbers. `stats.py` counts conversations, messages, active days, streaks and your busiest month and hour from your actual data. Claude is told never to make a number up.
 
 ## Install
 
-**Claude Code**
+**Claude Code (plugin)**
+
+```bash
+claude plugin marketplace add ndunl075/claude-wrapped
+claude plugin install wrapped@ndunl075-wrapped
+```
+
+Then ask: `make my Claude Wrapped for 2026`, or run `/wrapped:wrapped`.
+
+**Claude Code (just the skill)**
 
 ```bash
 git clone https://github.com/ndunl075/claude-wrapped.git
-cp -r claude-wrapped/claude-wrapped ~/.claude/skills/
+cp -r claude-wrapped/skills/wrapped ~/.claude/skills/
 ```
-
-Then ask: `make my Claude Wrapped for 2026`.
 
 **Claude apps (claude.ai, desktop, mobile)**
 
-Zip the inner `claude-wrapped/` folder and upload it as a custom skill in Claude's settings. Then ask Claude for your Claude Wrapped in any chat. It works best with past chat search or memory turned on, or with your data export uploaded to the chat.
+Zip the `skills/wrapped/` folder and upload it as a custom skill in Claude's settings. Then ask Claude for your Claude Wrapped in any chat. It works best with past chat search or memory turned on, or with your data export uploaded to the chat.
 
 ## Use it without the skill
 
 ```bash
-cd claude-wrapped/claude-wrapped
+cd claude-wrapped/skills/wrapped
 # real numbers from a claude.ai export (Settings > Privacy > Export data)
 python3 scripts/stats.py --export ~/Downloads/data-export.zip --year 2026
 # or from Claude Code
@@ -42,7 +50,14 @@ Open `my-wrapped.html` on your phone, or open `template/wrapped.html` to see the
 
 ## Story types
 
-`intro` · `moment` · `count` · `ranked` · `teaser` · `spotlight` · `toplist` · `tracklist` · `personality` · `notes` · `tickets` · `lined` · `letter` · and the `summary` share card. Fields for each are in [SKILL.md](claude-wrapped/SKILL.md).
+`intro` · `moment` · `count` · `ranked` · `teaser` · `spotlight` · `toplist` · `tracklist` · `personality` · `notes` · `tickets` · `lined` · `letter`, then the automatic `recap` and the `summary` share card. Fields for each are in [SKILL.md](skills/wrapped/SKILL.md).
+
+## Repo layout
+
+```
+.claude-plugin/     plugin + marketplace manifests, icon
+skills/wrapped/     the skill: SKILL.md, template, scripts, example
+```
 
 ## Notes
 

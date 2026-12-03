@@ -1,0 +1,10 @@
+{
+  "name": "wrapped",
+  "description": "A Spotify Wrapped style year-in-review of everything you did with Claude, as a tap-through story page with a share card.",
+  "version": "1.0.0",
+  "author": { "name": "Nico Dunlap", "url": "https://github.com/ndunl075" },
+  "homepage": "https://github.com/ndunl075/claude-wrapped",
+  "repository": "https://github.com/ndunl075/claude-wrapped",
+  "license": "MIT",
+  "keywords": ["wrapped", "year in review", "recap", "skill"]
+}
