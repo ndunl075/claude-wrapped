@@ -41,7 +41,7 @@ That's it. It takes a few minutes while Claude goes through your year.
 
 ## How to save and share it
 
-At the end of your Wrapped, tap **Save image**. On your phone a share sheet opens, where you can tap **Save Image** to put it in your camera roll, or post it straight to Instagram or X.
+At the end of your Wrapped, tap **Download**. On your phone a share sheet opens, where you can tap **Save Image** to put it in your camera roll, or post it straight to Instagram or X.
 
 If a save sheet doesn't open, the picture pops up instead. Press and hold it to save.
 

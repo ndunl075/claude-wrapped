@@ -68,10 +68,13 @@ body{font:500 16px/1.35 "Inter Tight",system-ui,sans-serif;display:grid;place-it
 .rows .t small{display:block;font:600 13px/1.3 "Inter Tight",sans-serif;color:color-mix(in srgb,var(--x) 40%,#fff);opacity:.85;margin-top:4px;letter-spacing:0}
 .rows.big li:first-child .t{font-size:27px}
 /* spotlight stats */
-.stats{display:flex;justify-content:center;gap:22px;margin-top:20px}
-.stats div{display:grid;gap:2px}
-.stats b{font:900 38px/1 Archivo,sans-serif;font-stretch:125%;color:var(--x)}
-.stats span{font-weight:700;font-size:13px;color:color-mix(in srgb,var(--x) 40%,#fff)}
+.stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px 14px;margin-top:20px;width:100%;max-width:330px}
+.stats.n4{grid-auto-flow:row;grid-template-columns:1fr 1fr;max-width:290px}
+.stats div{display:grid;gap:5px;align-content:start}
+.stats b{font:900 38px/1 Archivo,sans-serif;font-stretch:125%;color:var(--x);white-space:nowrap}
+.stats span{font-weight:700;font-size:13px;line-height:1.2;color:color-mix(in srgb,var(--x) 40%,#fff);text-wrap:balance}
+/* fitted text: wraps between words only, and shrinks until its longest word fits */
+.fw{overflow-wrap:normal;word-break:normal;hyphens:none;max-width:100%}
 /* discography */
 .disc{columns:2;column-gap:18px;list-style:none;margin:18px 0 0;padding:0;width:100%;text-align:left;font-weight:700;font-size:15px;line-height:1.75}
 .disc li{break-inside:avoid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -94,7 +97,7 @@ body{font:500 16px/1.35 "Inter Tight",system-ui,sans-serif;display:grid;place-it
 .ti{padding:11px 12px 12px;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:flex;flex-direction:column;gap:3px;overflow:hidden;--x:var(--tx)}
 .ti.w2{grid-column:span 2}
 .ti .lb{font-weight:700;font-size:12px;opacity:.65}
-.ti .vl{font:850 18px/1.05 Archivo,sans-serif;font-stretch:115%;color:var(--x);overflow-wrap:anywhere}
+.ti .vl{font:850 18px/1.05 Archivo,sans-serif;font-stretch:115%;color:var(--x)}
 .ti .vl.big{font:900 32px/1 Archivo,sans-serif;font-stretch:125%}
 .ti .sb{font-weight:600;font-size:12.5px;line-height:1.25;opacity:.7}
 /* share card */
@@ -106,7 +109,7 @@ body{font:500 16px/1.35 "Inter Tight",system-ui,sans-serif;display:grid;place-it
 .sum ol{margin:0;padding:0;list-style:none;font-weight:800;font-size:14.5px;line-height:1.45}
 .sum ol li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sum ol li b{display:inline-block;width:16px;opacity:.45}
-.sum .v{font:900 26px/1.05 Archivo,sans-serif;font-stretch:120%;color:var(--x);overflow-wrap:anywhere}
+.sum .v{font:900 26px/1.05 Archivo,sans-serif;font-stretch:120%;color:var(--x)}
 .sum .ft{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.16);padding-top:10px;font-weight:800;font-size:12.5px;opacity:.7}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px;position:relative;z-index:25}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--fg);color:#141313;font:800 16px "Inter Tight",sans-serif;cursor:pointer}
@@ -176,21 +179,21 @@ const fmt=n=>Number(n).toLocaleString('en-US');
 const megaSize=(v,suf='')=>{const s=fmt(v)+suf,w=[...s].reduce((a,c)=>a+(/[0-9]/.test(c)?.8:c===','||c==='.'?.32:.7),0);return Math.round(Math.min(160,330/Math.max(w,1)))};
 const rows=(items,big)=>`<ol class="rows ${big?'big':''}">${items.map((it,i)=>`<li class="rv"><span class="n">${esc(it.rank??i+1)}</span><span class="t">${esc(it.name)}${it.sub?`<small>${esc(it.sub)}</small>`:''}</span></li>`).join('')}</ol>`;
 const T={
- intro:s=>({d:6000,h:`${kick(s.kicker)}<h1 class="mega pop" style="font-size:clamp(44px,${Math.min(16,150/Math.max(6,String(s.title||'').length))}cqw,76px);white-space:normal;line-height:.95;text-wrap:balance">${esc(s.title||'Wrapped')}</h1>${body(s.body)}${pill(s.label)}`}),
+ intro:s=>({d:6000,h:`${kick(s.kicker)}<h1 class="mega pop fw" style="font-size:clamp(44px,${Math.min(16,150/Math.max(6,String(s.title||'').length))}cqw,76px);white-space:normal;line-height:.95;text-wrap:balance">${esc(s.title||'Wrapped')}</h1>${body(s.body)}${pill(s.label)}`}),
  moment:s=>({d:7000,h:`${kick(s.kicker)}${title(s.title)}${body(s.body)}${pill(s.caption)}`}),
- count:s=>({d:7000,h:`${kick(s.kicker)}<p class="mega pop" style="font-size:${megaSize(s.value,s.suffix)}px"><span data-count="${Number(s.value)||0}">0</span>${esc(s.suffix||'')}</p><p class="unit rv">${rich(s.label)}</p>${pill(s.note)}<div style="margin-top:14px">${body(s.body)}</div>`}),
+ count:s=>({d:7000,h:`${kick(s.kicker)}<p class="mega pop fw" style="font-size:${megaSize(s.value,s.suffix)}px"><span data-count="${Number(s.value)||0}">0</span>${esc(s.suffix||'')}</p><p class="unit rv">${rich(s.label)}</p>${pill(s.note)}<div style="margin-top:14px">${body(s.body)}</div>`}),
  ranked:s=>({d:7500,h:`${kick(s.kicker)}${title(s.title)}${rows((s.items||[]).slice(0,5).map(n=>({name:n})),true)}`}),
  teaser:s=>({d:4200,h:`<h2 class="h pop" style="font-size:clamp(36px,11cqw,48px)">${rich(s.title)}</h2>${pill(s.label)}`}),
- spotlight:s=>({d:8500,h:`${kick(s.kicker)}<h2 class="mega pop" style="font-size:clamp(40px,${Math.min(22,190/Math.max(5,String(s.name).length))}cqw,90px);white-space:normal;line-height:.95;overflow-wrap:anywhere">${esc(s.name)}</h2>${body(s.body)}${s.stats?`<div class="stats rv">${s.stats.map(x=>`<div><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join('')}</div>`:''}`}),
+ spotlight:s=>({d:8500,h:`${kick(s.kicker)}<h2 class="mega pop fw" style="font-size:clamp(40px,${Math.min(22,190/Math.max(5,String(s.name).length))}cqw,90px);white-space:normal;line-height:.95">${esc(s.name)}</h2>${body(s.body)}${s.stats?`<div class="stats rv ${s.stats.length===4?'n4':''}">${s.stats.slice(0,4).map(x=>`<div><b class="fw">${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join('')}</div>`:''}`}),
  toplist:s=>({d:9000,h:`${kick(s.kicker)}${title(s.title)}${rows((s.items||[]).slice(0,5),true)}`}),
  tracklist:s=>({d:8500,h:`${kick(s.kicker)}${title(s.title)}<ol class="disc rv">${(s.items||[]).map((it,i)=>`<li class="${it.struck?'x':''}"><i>${String(i+1).padStart(2,'0')}</i>${esc(it.name)}</li>`).join('')}</ol>${s.note?`<p class="p rv">${esc(s.note)}</p>`:''}`}),
- personality:s=>({d:8500,h:`${kick(s.kicker)}<div class="card pop"><div class="ty">${esc(s.subtitle||'')}</div><div class="nm">${esc(s.name)}</div><div class="hol"></div></div>${body(s.body)}${s.tags?`<div class="tags rv">${s.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}`}),
+ personality:s=>({d:8500,h:`${kick(s.kicker)}<div class="card pop"><div class="ty">${esc(s.subtitle||'')}</div><div class="nm fw">${esc(s.name)}</div><div class="hol"></div></div>${body(s.body)}${s.tags?`<div class="tags rv">${s.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}`}),
  notes:s=>({d:8000,h:`${kick(s.kicker)}${title(s.title)}<div class="tags rv">${(s.tags||[]).slice(0,6).map(t=>`<span>${esc(t)}</span>`).join('')}</div>${body(s.body)}`}),
  tickets:s=>({d:8500,h:`${kick(s.kicker)}${title(s.title)}${rows((s.items||[]).slice(0,5),true)}`}),
  lined:s=>({d:7500,h:`${kick(s.kicker)}${title(s.title)}${rows((s.items||[]).slice(0,7).map(n=>({name:n})))}`}),
  letter:s=>({d:10000,h:`${kick(s.kicker)}${title(s.title)}<div class="let rv" style="margin-top:16px">${(Array.isArray(s.body)?s.body:[s.body]).filter(Boolean).map(x=>`<p>${rich(x)}</p>`).join('')}${s.highlight?`<p class="hl">${esc(s.highlight)}</p>`:''}${s.sign?`<div class="sig">— ${esc(s.sign)}</div>`:''}</div>`}),
- recap:s=>({cls:'top',d:s.duration||13000,h:`${kick(s.kicker||'The recap')}${title(s.title||'Your year on one page.')}<div class="rc">${(s.tiles||[]).map((t,i)=>`<div class="ti rv ${t.wide?'w2':''}" style="--tx:${THEMES[ORDER[i%ORDER.length]][2]}"><div class="lb">${esc(t.label)}</div><div class="vl ${t.big?'big':''}">${esc(t.value)}</div>${t.sub?`<div class="sb">${esc(t.sub)}</div>`:''}</div>`).join('')}</div>`}),
- summary:s=>({d:0,h:`<div class="sum pop"><div class="tt">${esc(s.title||((D.name||'My')+"'s "+(D.year||'')))}<em>Wrapped</em></div><div class="cols">${[s.left,s.right].filter(Boolean).map(c=>`<div><h4>${esc(c.label)}</h4><ol>${(c.items||[]).slice(0,5).map((x,i)=>`<li><b>${i+1}</b>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div><div class="cols">${(s.stats||[]).slice(0,2).map(x=>`<div><h4>${esc(x.label)}</h4><div class="v">${esc(x.value)}</div></div>`).join('')}</div><div class="ft"><span>${esc(s.footer||'claude wrapped')}</span><span>${esc(D.year||'')}</span></div></div><div class="acts"><button class="btn" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Save image</button><button class="btn gh" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6h14v-6"/></svg>Share</button>${ctaUrl()?`<a class="btn gh" id="cta" href="${esc(ctaUrl())}">${esc((D.cta&&D.cta.label)||'Make yours')}</a>`:''}<button class="btn gh" id="replay" aria-label="Replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button></div>`})
+ recap:s=>({cls:'top',d:s.duration||13000,h:`${kick(s.kicker||'The recap')}${title(s.title||'Your year on one page.')}<div class="rc">${(s.tiles||[]).map((t,i)=>`<div class="ti rv ${t.wide?'w2':''}" style="--tx:${THEMES[ORDER[i%ORDER.length]][2]}"><div class="lb">${esc(t.label)}</div><div class="vl fw ${t.big?'big':''}">${esc(t.value)}</div>${t.sub?`<div class="sb">${esc(t.sub)}</div>`:''}</div>`).join('')}</div>`}),
+ summary:s=>({d:0,h:`<div class="sum pop"><div class="tt">${esc(s.title||((D.name||'My')+"'s "+(D.year||'')))}<em>Wrapped</em></div><div class="cols">${[s.left,s.right].filter(Boolean).map(c=>`<div><h4>${esc(c.label)}</h4><ol>${(c.items||[]).slice(0,5).map((x,i)=>`<li><b>${i+1}</b>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div><div class="cols">${(s.stats||[]).slice(0,2).map(x=>`<div><h4>${esc(x.label)}</h4><div class="v fw">${esc(x.value)}</div></div>`).join('')}</div><div class="ft"><span>${esc(s.footer||'claude wrapped')}</span><span>${esc(D.year||'')}</span></div></div><div class="acts"><button class="btn" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Download</button><button class="btn gh" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6h14v-6"/></svg>Share</button>${ctaUrl()?`<a class="btn gh" id="cta" href="${esc(ctaUrl())}">${esc((D.cta&&D.cta.label)||'Make yours')}</a>`:''}<button class="btn gh" id="replay" aria-label="Replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button></div>`})
 };
 function ctaUrl(){const u=D.cta&&D.cta.url;return typeof u==='string'&&/^https:\/\//.test(u)?u:''}
 const plain=v=>String(v??'').replace(/<\/?em>/g,'');
@@ -220,6 +223,7 @@ const st=document.getElementById('st');
 const fit=()=>{const W=innerWidth,H=innerHeight;let k,h;if(W<700){k=W/390;h=H/k}else{const hh=Math.min(H-32,920);k=hh*9/16/390;h=hh/k}
   st.style.width='390px';st.style.height=h+'px';st.style.zoom=k};
 fit();addEventListener('resize',()=>{fit();if(cur>=0)show(cur)});
+try{document.fonts.ready.then(()=>{S.forEach(fitW);if(cur>=0)shrink(S[cur])})}catch(e){}
 const S=[...host.querySelectorAll('.s')],bars=document.getElementById('bars');
 /* stagger reveals */
 S.forEach(s=>{let i=0;s.querySelectorAll('.rv,.pop').forEach(e=>{if(!e.style.animationDelay)e.style.animationDelay=(.12+i++*.14).toFixed(2)+'s'})});
@@ -230,10 +234,12 @@ let cur=-1,el=0,t0=0,paused=false,held=false,hold=0;
 const setPause=v=>{paused=v;ppi.innerHTML=v?'<path d="M7 4l13 8-13 8z" fill="currentColor"/>':'<rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/>';pp.setAttribute('aria-label',v?'Play':'Pause')};
 const count=s=>s.querySelectorAll('[data-count]').forEach(e=>{const to=+e.dataset.count;if(rm){e.textContent=fmt(to);return}const a=performance.now();const f=n=>{const p=Math.min(1,Math.max(0,(n-a-350)/1500));e.textContent=fmt(Math.round(to*(1-Math.pow(1-p,4))));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
 /* shrink a story whose content runs past the bottom (long lists, small phones) */
+const fitW=s=>s.querySelectorAll('.fw').forEach(e=>{if(e.dataset.fs===undefined)e.dataset.fs=e.style.fontSize;e.style.fontSize=e.dataset.fs;
+  let f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&f>12&&n++<80){f*=.95;e.style.fontSize=f.toFixed(1)+'px'}});
 const shrink=s=>{const kids=[...s.children].filter(k=>!k.classList.contains('aura'));kids.forEach(k=>k.style.zoom='');let z=1;const lim=()=>s.getBoundingClientRect().bottom-28;const low=()=>Math.max(...kids.map(k=>k.getBoundingClientRect().bottom));while(low()>lim()&&z>.62){z-=.04;kids.forEach(k=>k.style.zoom=z)}};
 const show=i=>{if(i<0||i>=S.length)return;S.forEach((s,j)=>s.classList.toggle('on',j===i));const s=S[i];
   s.querySelectorAll('.rv,.pop').forEach(r=>{r.style.animationName='none';void r.offsetWidth;r.style.animationName=''});
-  fills.forEach((f,j)=>f.style.width=j<i?'100%':'0%');cur=i;el=0;count(s);shrink(s);
+  fills.forEach((f,j)=>f.style.width=j<i?'100%':'0%');cur=i;el=0;count(s);fitW(s);shrink(s);
   const last=i===S.length-1;st.querySelectorAll('.tap').forEach(t=>t.style.display=last?'none':'')};
 const tick=n=>{const d=+S[cur].dataset.d;if(!paused&&d&&!held){el+=Math.min(100,n-t0);fills[cur].style.width=Math.min(100,el/d*100)+'%';if(el>=d)show(cur+1)}t0=n;requestAnimationFrame(tick)};
 const go=k=>show(Math.max(0,Math.min(S.length-1,cur+k)));
@@ -283,8 +289,11 @@ const ov=document.getElementById('ov'),ovi=document.getElementById('ovi');
 document.getElementById('ovx').addEventListener('click',()=>{ov.classList.remove('show');if(ovi.src)URL.revokeObjectURL(ovi.src);ovi.removeAttribute('src')});
 let dl=null;try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch(e){}
 const svBtn=document.getElementById('save');
+/* draw the card ahead of the tap: iOS only opens the save sheet if share() runs right after the tap, not after a slow render */
+let cardP=null;const card=()=>cardP||(cardP=renderCard().catch(e=>{cardP=null;throw e}));
+if(svBtn){const pre=()=>{card().catch(()=>{})};document.fonts.ready.then(()=>setTimeout(pre,1500)).catch(pre)}
 if(svBtn)svBtn.addEventListener('click',async()=>{svBtn.disabled=true;
-  try{const blob=await renderCard();if(!blob)throw new Error('render');const name=fname();
+  try{const blob=await card();if(!blob)throw new Error('render');const name=fname();
     if(dl){try{await dl.save({filename:name,data:blob});toast('Saved');return}catch(e){if(e&&e.code==='declined')return}}
     const file=typeof File==='function'?new File([blob],name,{type:'image/png'}):null;
     if(file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'My Claude Wrapped'});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -297,7 +306,7 @@ if(sh)sh.addEventListener('click',async()=>{const s=D.summary||{};const lines=[(
   if(ctaUrl())lines.push('',(D.cta.shareText||'Make yours: ')+ctaUrl());
   const text=lines.join('\n');
   try{if(navigator.share){await navigator.share({title:'My Claude Wrapped',text});return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(text);toast('Copied your Wrapped to the clipboard')}catch(e){toast('Tap Save image to share it')}});
+  try{await navigator.clipboard.writeText(text);toast('Copied your Wrapped to the clipboard')}catch(e){toast('Tap Download to share it')}});
 window.__renderCard=renderCard;
 const rp=document.getElementById('replay');if(rp)rp.addEventListener('click',()=>show(0));
 show(0);requestAnimationFrame(n=>{t0=n;tick(n)});

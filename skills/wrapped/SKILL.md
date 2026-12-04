@@ -9,7 +9,7 @@ Turn a year of conversations with Claude into a tap-through story, the way a mus
 
 The look is a year-end story: a near-black screen inside a glowing color ring, one huge number or line per story, and a short punchline under it. The template draws all of it. Your job is the content: funny and true.
 
-The last two stories are built for you: a **recap** that sums up every story on one page, then the **share card**. The share card has a Save image button that renders a 1080x1920 story image (inside Claude it goes to the save sheet, and on a phone it can go straight to the camera roll), a Share button, and Replay.
+The last two stories are built for you: a **recap** that sums up every story on one page, then the **share card**. The share card has a Download button that renders a 1080x1920 story image (inside Claude it goes to the save sheet, and on a phone it can go straight to the camera roll), a Share button, and Replay.
 
 Paths below are relative to this skill's folder, the one that holds this SKILL.md.
 
@@ -116,7 +116,7 @@ python3 scripts/build.py wrapped.json -o claude-wrapped.html
 
 It refuses bad data with a clear list of problems, so fix the JSON and rerun. Then:
 
-- On claude.ai with artifact tools, publish the HTML as an artifact so they get a link. If the artifact tools offer a `downloads` capability, declare it for the artifact (`{"downloads": true}`) so Save image can save the picture; without it, the page shows the image to press and hold instead.
+- On claude.ai with artifact tools, publish the HTML as an artifact so they get a link. If the artifact tools offer a `downloads` capability, declare it for the artifact (`{"downloads": true}`) so Download can save the picture; without it, the page shows the image to press and hold instead.
 - Otherwise send the file. It opens in any browser and works best on a phone.
 
 Tell the person in one or two lines what their top project and personality turned out to be. Don't recap every story.
