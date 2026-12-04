@@ -7,9 +7,9 @@ description: Make a Spotify Wrapped style year-in-review of everything someone d
 
 Turn a year of conversations with Claude into a tap-through story, the way a music app recaps a year of listening. Each story has timed progress bars. Tap left or right to move, hold to pause, and it ends on a share card.
 
-The look is a handmade mixtape: a cassette, cut-out letters, polaroids, a CD insert tracklist, sticky notes, ticket stubs, a typed letter, film grain and tape. The template draws all of it. Your job is the content.
+The look is a year-end story: a near-black screen inside a glowing color ring, one huge number or line per story, and a short punchline under it. The template draws all of it. Your job is the content: funny and true.
 
-The last two stories are built for you: a **recap** collage that sums up every story on one page, then the **share card**. The share card has a Save image button that renders a 1080x1920 story image (inside Claude it goes to the save sheet, and on a phone it can go straight to the camera roll), a Share button, and Replay.
+The last two stories are built for you: a **recap** that sums up every story on one page, then the **share card**. The share card has a Save image button that renders a 1080x1920 story image (inside Claude it goes to the save sheet, and on a phone it can go straight to the camera roll), a Share button, and Replay.
 
 Paths below are relative to this skill's folder, the one that holds this SKILL.md.
 
@@ -53,35 +53,60 @@ Sort what you found into these buckets before you write anything:
 - **Deep cuts**: small, funny, human chats that weren't work.
 - **One honest note**: the pattern a good friend would point out, and one thing to do next year. Keep it kind and specific.
 
+Then find the funny. Count habits with `conversation_search` (or in the export), the way a music app counts replays:
+
+- How often they corrected Claude ("actually", "no, I meant", "that's not right").
+- Chats started after midnight, or on weekends.
+- "Quick question" chats that were not quick.
+- How often they asked for it shorter, more casual, or to "make it pop".
+- The thing they rewrote the most (resume v7, one cover letter, one email).
+- Projects started versus projects finished.
+- How many times they said thanks, or apologized to Claude.
+
+Use "~" when a count is rough, and skip any that come up empty.
+
+And find the insight: one or two true patterns a sharp friend would notice. When they do their best work, what they keep coming back to, what they avoid, how the way they use Claude changed over the year.
+
 Privacy: leave out health, money amounts, relationships, legal trouble and anything about other people's private lives unless the person asks for it. The page is meant to be shared.
 
 ## 3. Write the data
 
-Copy `examples/sample.json` and fill it in. The voice is short and punchy. Keep titles to 2 to 8 words and body lines to one sentence. Avoid corporate words. Wrap one or two words of a title in `<em>` for the italic serif accent (the only markup allowed).
+Copy `examples/sample.json` and fill it in.
+
+The voice is Claude talking to them about the year: deadpan, warm, a little roast, like a friend who read every chat. Every story should make them laugh or nod, and the best do both.
+
+- One fact per story. The number or line does the work; the words around it are the joke and the point.
+- On a `count` story, the kicker is the setup ("You told me \"actually\""), the label is a short unit ("times"), and the body is two lines: the funny read ("Usually right after I'd finished."), then the true turn ("You were right <em>about half</em> of them.").
+- Rename things with personality but keep them recognizable: "Coding at 2 am", "Rewriting one email".
+- Roast the habit, never the person. Nothing about looks, intelligence, body, money, health or relationships. When unsure, be kind.
+- Every number is real, even the funny ones.
+- Titles 2 to 8 words, body lines one sentence, plain words. Wrap the punchline (one to three words) in `<em>` to color it, in titles and body lines. It's the only markup allowed.
 
 Stories play in the order you list them. A good order:
 
 | type | what it shows | fields |
 |---|---|---|
-| `intro` | cassette tape, title in cut-out letters | `kicker`, `title` ("2026 Wrapped"), `body`, `label` (written on the tape) |
-| `moment` | taped polaroid with cover art | `kicker`, `title`, `body` (list), `cover`, `caption` |
-| `count` | huge number counting up, scribbled circle, handwritten note | `kicker`, `value` (number), `suffix`, `label`, `note`, `body` |
-| `ranked` | torn colored strips, 1 to 5 | `kicker`, `title`, `items` (strings) |
-| `teaser` | spinning CD before a reveal | `title`, `label` |
-| `spotlight` | big taped cover, giant name, stat stickers | `kicker`, `name`, `cover`, `body`, `stats` [{value,label}] |
-| `toplist` | numbered rows with cover art | `kicker`, `title`, `items` [{name,sub}] |
-| `tracklist` | CD insert with every project, scrapped ones struck through | `kicker`, `title`, `items` [{name,struck}], `note` |
-| `personality` | holographic trading card | `kicker`, `name`, `subtitle`, `body`, `tags` |
-| `notes` | sticky notes (up to 6) | `kicker`, `title`, `tags`, `body` |
-| `tickets` | ticket stubs (up to 5) | `kicker`, `title`, `items` [{rank,name,sub}] |
-| `lined` | handwritten list on notebook paper | `kicker`, `title`, `items` (strings) |
-| `letter` | typed letter with a highlighted line | `kicker`, `title`, `body` (list), `highlight`, `sign` |
+| `intro` | huge title | `kicker` ("Alex, it's time."), `title` ("Your 2026 Wrapped"), `body`, `label` (small tag) |
+| `moment` | big sentence | `kicker` ("January 3, 9:14 pm"), `title`, `body` (list), `caption` (small tag) |
+| `count` | giant number counting up | `kicker` (the setup, above the number), `value` (number), `suffix`, `label` (short unit, like "times"), `note` (small tag), `body` (the joke, then the turn) |
+| `ranked` | top 5 list | `kicker`, `title`, `items` (strings) |
+| `teaser` | one line before a reveal | `title`, `label` |
+| `spotlight` | giant name with stats | `kicker`, `name`, `body`, `stats` [{value,label}] |
+| `toplist` | numbered rows with a line each | `kicker`, `title`, `items` [{name,sub}] |
+| `tracklist` | every project, scrapped ones struck through | `kicker`, `title`, `items` [{name,struck}], `note` |
+| `personality` | a glowing card | `kicker`, `name`, `subtitle`, `body`, `tags` |
+| `notes` | tags (up to 6) | `kicker`, `title`, `tags`, `body` |
+| `tickets` | ranked wins (up to 5) | `kicker`, `title`, `items` [{rank,name,sub}] |
+| `lined` | short list | `kicker`, `title`, `items` (strings) |
+| `letter` | a note with one highlighted line | `kicker`, `title`, `body` (list), `highlight`, `sign` |
 
-The recap collage comes next on its own. It takes one tile from each story, so you don't write it. To control it, set top-level `recap` to `false` to drop it, or to `{"title": "...", "tiles": [{label, value, sub, cover, wide}]}` to write the tiles yourself. On a `count` story, `recapLabel` sets the short label its tile uses, such as "Projects started".
+Use `count` for 3 or 4 of the best habits you found.
 
-Then `summary` builds the share card and the saved image: `cover`, `title`, `left` and `right` ({label, items[5]}), `stats` (2 of {label,value}), `footer` and `tagline` (the handwritten line under the saved image).
+The recap comes next on its own. It takes one tile from each story, so you don't write it. To control it, set top-level `recap` to `false` to drop it, or to `{"title": "...", "tiles": [{label, value, sub, wide}]}` to write the tiles yourself. On a `count` story, `recapLabel` sets the short label its tile uses, such as "Projects started".
 
-Optional on any story: `ground` (`ink`, `paper`, `pink`, `blue`, `orange`, `lime`, `yellow`, `violet`, `teal`) and `duration` in ms. Covers are generated from the `cover` text, so the same name always gets the same art. Top level: `name`, `year`, and `brand` for the label at the top left.
+Then `summary` builds the share card and the saved image: `title`, `left` and `right` ({label, items[5]}), `stats` (2 of {label,value}), `footer` and `tagline` (the line under the saved image).
+
+Optional on any story: `ground`, the glow color (`violet`, `pink`, `orange`, `teal`, `blue`, `yellow`, `lime`), and `duration` in ms. Top level: `name`, `year`, and `brand` for the label at the top left.
 
 ## 4. Build and deliver
 
@@ -100,5 +125,6 @@ Tell the person in one or two lines what their top project and personality turne
 
 - Every number came from a count or from something the person said. Approximate ones say "~".
 - Nothing private they wouldn't post.
-- Names fit: very long project names wrap, so shorten them for covers and the share card.
+- Every story is funny, true, or both. Cut the ones that are neither.
+- Names fit: very long project names wrap, so shorten them for the lists and the share card.
 - Use straight quotes, and only `<em>` as markup.
